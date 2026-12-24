@@ -12,7 +12,7 @@
  * fingerprinted bundle filenames and a version derived from them. The literal
  * here is only what the file looks like in the repo.
  */
-const BUILD_MANIFEST = { version: 'dev', precache: [] }; // __BUILD_MANIFEST__
+const BUILD_MANIFEST = { version: 'dev', precache: [], hashes: {} }; // __BUILD_MANIFEST__
 
 const CACHE_NAME = `gpc-shell-${BUILD_MANIFEST.version}`;
 const SCOPE = self.registration.scope;
@@ -24,6 +24,26 @@ function scoped(path) {
 
 const INDEX_URL = scoped('index.html');
 
+/** A stored copy with only the headers that describe its contents: transport headers belong to the request, not the cache. */
+async function forCache(response, hash) {
+  const headers = {};
+  if (response.headers.get('Content-Type')) headers['Content-Type'] = response.headers.get('Content-Type');
+  if (hash) headers[HASH_HEADER] = hash;
+  return new Response(await response.blob(), { status: 200, statusText: 'OK', headers });
+}
+
+/** Which contents a stored copy holds, for files whose name does not say. */
+const HASH_HEADER = 'X-Content-Hash';
+
+/**
+ * The copy an earlier version stored, when it is the same file: a name under assets/ never changes its contents, and any
+ * other file is compared by hash. Otherwise nothing, and it is downloaded.
+ */
+async function alreadyHere(url, hash) {
+  const old = await caches.match(url);
+  return old && (!hash || old.headers.get(HASH_HEADER) === hash) ? old : null;
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
@@ -33,7 +53,15 @@ self.addEventListener('install', (event) => {
       // would otherwise abort the whole install and leave the app with no
       // worker at all, which is worse than an incomplete cache.
       const results = await Promise.allSettled(
-        BUILD_MANIFEST.precache.map((path) => cache.add(new Request(scoped(path), { cache: 'reload' }))),
+        BUILD_MANIFEST.precache.map(async (path) => {
+          const url = scoped(path);
+          const hash = BUILD_MANIFEST.hashes[path];
+          const kept = await alreadyHere(url, hash);
+          if (kept) { await cache.put(url, kept); return; }
+          const response = await fetch(new Request(url, { cache: 'reload' }));
+          if (!response.ok) throw new Error(`${response.status} for ${path}`);
+          await cache.put(url, await forCache(response, hash));
+        }),
       );
 
       const failed = results.filter((result) => result.status === 'rejected');

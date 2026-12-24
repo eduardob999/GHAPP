@@ -56,8 +56,12 @@ function serviceWorkerManifest(): Plugin {
       }
 
       const precache = [...SHELL_ASSETS, ...bundledAssets].sort();
-      const version = createHash('sha256').update(precache.join('|')).digest('hex').slice(0, 12);
-      const manifest = JSON.stringify({ version, precache });
+      // Files under assets/ have their contents in their name. The rest get a hash of theirs, so a change to one of them is
+      // a new version too, and an update downloads only what changed.
+      const hashes = Object.fromEntries(precache.filter((p) => !p.startsWith('assets/') && existsSync(resolve(outDir, p)))
+        .map((p) => [p, createHash('sha256').update(readFileSync(resolve(outDir, p))).digest('hex').slice(0, 10)]));
+      const version = createHash('sha256').update(JSON.stringify([precache, hashes])).digest('hex').slice(0, 12);
+      const manifest = JSON.stringify({ version, precache, hashes });
 
       const source = readFileSync(swPath, 'utf8');
       const injected = source.replace(
