@@ -1,0 +1,118 @@
+/*
+ * The look shared with Nexo, Kanjiba and JLPT, from 24 Dec 2026: one typeface, a paper ground, cards without outlines, each
+ * screen named once, and the tabs as a rail beside the page at a computer. The app's own violet stays.
+ *
+ * A layer over styles.css on purpose. What was measured against a phone held behind a guitar (the auto session's stage and its
+ * diagram) stays where it was worked out. Removing the import in main.tsx brings the old look back.
+ */
+@font-face { font-family: 'Instrument Sans'; font-weight: 400; font-display: swap; src: url('./fonts/instrument-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-weight: 600; font-display: swap; src: url('./fonts/instrument-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Instrument Sans'; font-weight: 700 800; font-display: swap; src: url('./fonts/instrument-sans-latin-700-normal.woff2') format('woff2'); }
+
+:root {
+  --bg: #0f161d; --bg-elevated: #18222c; --bg-inset: #22303c; --border: rgba(249, 243, 232, 0.12); --text: #eef1f3; --text-muted: #9dabb7;
+  --accent: #a493ff; --accent-soft: #b9acff; --accent-wash: rgba(164, 147, 255, 0.16); --on-accent: #14102b;
+  --radius: 24px; --radius-sm: 16px;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f2ed; --bg-elevated: #fefdfb; --bg-inset: #ece9e1; --border: rgba(18, 31, 46, 0.1); --text: #121f2e; --text-muted: #56636f;
+    --accent: #6a45f5; --accent-soft: #5636d3; --accent-wash: rgba(106, 69, 245, 0.1); --on-accent: #ffffff;
+  }
+}
+
+body { font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+
+/* Each screen is named once: by the large heading on a section, by the top line inside it. */
+.topbar { width: 100%; padding: 4px 4px 8px; border-bottom: 0; }
+.topbar__where { font-size: 1.25rem; letter-spacing: -0.015em; }
+.topbar__where--muted { visibility: hidden; }
+.app-mark { box-shadow: none; }
+.crumbs { width: 100%; padding: 0; }
+.crumbs.crumbs--hidden, .crumbs__here { display: none; }
+.crumbs__back { min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill); background: var(--bg-elevated); }
+.content { padding-top: 14px; }
+.section-head__eyebrow { font-size: 0.875rem; font-weight: 600; }
+
+:is(.section-head__eyebrow, .auto__eyebrow, .companion-card__mood, .hero__label, .menu__mic, .topbar__offline, .rail__legend, .sequence__tag, .playhead__where, .playhead__streak, .lane__when) { letter-spacing: 0; text-transform: none; }
+:is(.auto__eyebrow, .companion-card__mood, .rail__legend, .playhead__where) { font-size: 0.875rem; font-weight: 600; }
+:is(.playhead__streak, .lane__when, .menu__mic) { font-size: 0.8rem; }
+
+.card { border-color: transparent; }
+.button { border-radius: var(--radius-pill); }
+.button:not(:disabled):hover { transform: none; }
+.button--primary { color: var(--on-accent); }
+.button--primary:not(:disabled):hover { filter: brightness(1.08); }
+.button--ghost { border-color: transparent; background: var(--bg-inset); color: var(--text); }
+.button--grade { border-color: transparent; background: var(--bg-inset); }
+.button--block { min-height: 60px; font-size: 1.125rem; }
+.pill, .badge { border-color: transparent; background: var(--bg-inset); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.badge--synced { color: var(--ok); }
+.badge--pending { color: var(--pending); }
+.tag { border-color: transparent; background: var(--bg-elevated); }
+.tag--new { background: var(--accent-wash); }
+.avatar--fallback, .skiplink, .riffline__note--now, .badgegrid__item--won .badgegrid__disc { color: var(--on-accent); }
+
+.menu { gap: 0; overflow: hidden; border-radius: var(--radius); background: var(--bg-elevated); }
+.menu li + li { border-top: 1px solid var(--border); }
+.menu .menu__item, .menu li:first-child .menu__item { border: 0; border-radius: 0; background: none; }
+.menu .menu__item:hover { transform: none; background: color-mix(in srgb, var(--bg-inset) 50%, transparent); }
+.menu .menu__item:focus-visible { outline-offset: -3px; }
+
+:is(.task, .chordlist__item, .diagram, .hero) { border-color: transparent; background: var(--bg-inset); }
+.task .button--ghost { background: var(--bg-elevated); }
+.phase__header { padding-left: 0; border-left: 0; }
+.phase__title { font-size: 1.05rem; letter-spacing: 0; }
+.shortlist li:first-child .shortlist__item { background: var(--accent-wash); border-color: transparent; }
+.songlist__item--locked { opacity: 1; }
+.songlist__item--locked .songlist__title { color: var(--text-muted); }
+.songlist__chords { letter-spacing: 0; }
+.songlist__item .button--ghost { background: var(--bg-elevated); }
+.select, .segmented__option { border-color: transparent; background: var(--bg-inset); }
+.segmented__option { justify-content: center; min-height: 44px; font-size: 0.85rem; }
+.segmented__option--active { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+.segmented__option--active .segmented__name { color: inherit; }
+.select { min-height: 48px; font-size: 1rem; }
+.verdict { border-color: transparent; }
+.verdict--idle { background: var(--bg-inset); }
+.nowcard { border-color: transparent; background: var(--accent-wash); }
+.lane__card--next { border-color: transparent; background: var(--accent-wash); }
+.countdown, .sequence__step--first { border-color: transparent; }
+.sequence__tag { font-size: 0.75rem; }
+.meter { height: 8px; }
+
+/* The count shares the first line of its card instead of having one of its own. */
+.card__header:not(:has(.card__title)) { float: right; margin: 0 0 6px 12px; }
+.card > :is(.field, .diagram, .riffline, .segmented) { clear: right; }
+.card > .field:first-of-type { clear: none; }
+label:has(.select) + .task__tags, .select + * { margin-top: 12px; }
+.task__grades:has(.button--primary) { display: flex; flex-wrap: wrap; margin-top: 14px; }
+.card__hint + .button, .card__hint + .riffline, p + .riffline { margin-top: 14px; }
+.segmented--wrap { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+
+/* The bar: the shape on the icon says where you are. */
+.tabbar { border-top: 0; box-shadow: 0 -1px 0 var(--border); }
+.tabbar__tab { gap: 3px; padding: 4px 2px; font-size: 0.8rem; }
+.tabbar__tab svg { box-sizing: content-box; padding: 4px 18px; border-radius: 17px; }
+.tabbar__tab--active { background: none; color: var(--text); }
+.tabbar__tab--active svg { background: var(--accent); color: var(--on-accent); }
+
+/* A phone is held; a computer is wide. */
+@media (min-width: 62.5em) {
+  :root { --rail: 216px; }
+  .screen:has(> .tabbar) { padding-left: calc(var(--rail) + 32px); padding-right: 32px; }
+  .tabbar { inset: 0 auto 0 0; width: var(--rail); box-sizing: border-box; grid-auto-flow: row; align-content: start; gap: 2px; padding: 84px 12px 16px; background: var(--bg-elevated); box-shadow: 1px 0 0 var(--border); }
+  .tabbar__tab { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; font-size: 0.95rem; }
+  .tabbar__tab svg { padding: 0; }
+  .tabbar__tab:hover { background: color-mix(in srgb, var(--bg-inset) 55%, transparent); }
+  .tabbar__tab--active, .tabbar__tab--active:hover { background: var(--bg-inset); }
+  .tabbar__tab--active svg { background: none; color: var(--accent); }
+  .topbar__home { position: fixed; inset: 24px auto auto 22px; z-index: 6; }
+  .topbar, .crumbs, .content, .updatebar { max-width: 720px; }
+  .content { padding-bottom: 32px; }
+}
+
+/* The auto session fits one screen without scrolling: its buttons keep the height that was worked out for it. */
+.auto--playing .button--block { min-height: 0; font-size: 1rem; }
+@media (max-width: 62.49em) { .content:has(.auto--playing) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } }
+@media (max-height: 44em) and (max-width: 62.49em) { .auto--playing .auto__actions { grid-template-columns: 1fr 1fr; } .auto--playing .auto__actions > :not(button) { grid-column: 1 / -1; } }

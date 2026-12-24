@@ -31,6 +31,7 @@ npm test           # vitest run: the scheduler and the FSRS model, 41 tests
 npm run build      # typecheck, then vite build, the worklet bundle, and the SW manifest
 npm run ship       # build, push, watch the deploy, then fetch the live page and prove it
 npm run icons      # regenerate public/icons from the source art
+# npm run dev, then /?preview#/train.shapes : any screen without signing in (dev builds only)
 ```
 
 **Seven domain modules have tests. The audio path has none.** `npm test` runs

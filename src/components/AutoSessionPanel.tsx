@@ -432,7 +432,6 @@ export function AutoSessionPanel({ user, minutes }: AutoSessionPanelProps) {
     return (
       <section className="card auto">
         <div className="auto__intro">
-          <p className="section-head__eyebrow">Seven minutes before dinner</p>
           <h2 className="auto__headline">Ready when you are.</h2>
           <p className="auto__lead">
             No settings. It picks what is due, sets the tempo from how your last runs went, and
