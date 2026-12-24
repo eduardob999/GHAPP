@@ -116,3 +116,11 @@ label:has(.select) + .task__tags, .select + * { margin-top: 12px; }
 .auto--playing .button--block { min-height: 0; font-size: 1rem; }
 @media (max-width: 62.49em) { .content:has(.auto--playing) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); } }
 @media (max-height: 44em) and (max-width: 62.49em) { .auto--playing .auto__actions { grid-template-columns: 1fr 1fr; } .auto--playing .auto__actions > :not(button) { grid-column: 1 / -1; } }
+
+/* What the next session holds, under its Start button. */
+.plan { list-style: none; margin: 4px 0 0; padding: 0; display: grid; counter-reset: plan; }
+.plan li { counter-increment: plan; display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: baseline; padding: 11px 0; border-top: 1px solid var(--border); }
+.plan li:first-child { border-top: 0; }
+.plan li::before { content: counter(plan); color: var(--text-muted); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; grid-row: span 2; }
+.plan__title { font-weight: 600; } .plan__note { color: var(--text-muted); font-size: 0.875rem; }
+.plan__last { margin: 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.875rem; }

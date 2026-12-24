@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { createChimePlayer, type ChimePlayer } from '../audio/chime';
 import {
+  aboutMinutes,
   buildAutoSession,
+  planNote,
   definitionFor,
   describeSession,
   isFinished,
@@ -93,10 +95,10 @@ function activityLabel(activity: Activity | null): string {
 }
 
 export function AutoSessionPanel({ user, minutes }: AutoSessionPanelProps) {
-  const { states } = useSkillStates(user.uid);
+  const { states, loading: statesLoading } = useSkillStates(user.uid);
   const handedness = useHandedness(user);
   const { streak } = usePracticeStreak(user.uid);
-  const { sessions } = useRecentSessions(user.uid, 10);
+  const { sessions, loading: sessionsLoading } = useRecentSessions(user.uid, 10);
 
   const [phase, setPhase] = useState<Phase>('ready');
   const [index, setIndex] = useState(0);
@@ -304,6 +306,17 @@ export function AutoSessionPanel({ user, minutes }: AutoSessionPanelProps) {
     [states, streak, recentAccuracy, minutes, resetDetector, startListening],
   );
 
+  // What Start would play now. `start` works it out again, so it never plays a list made hours ago.
+  const plan = useMemo(
+    () =>
+      statesLoading || sessionsLoading
+        ? null
+        : buildAutoSession({ states, streak, now: new Date(), recentAccuracy, ...(minutes !== undefined ? { minutes } : {}) }),
+    [states, streak, recentAccuracy, minutes, statesLoading, sessionsLoading],
+  );
+  const last = sessions[0];
+  const lastDay = last?.at?.toDate() ?? last?.recordedAt?.toDate();
+
   const progress = script ? progressAt(script, index) : null;
   const activity = progress?.activity ?? null;
 
@@ -325,7 +338,7 @@ export function AutoSessionPanel({ user, minutes }: AutoSessionPanelProps) {
         grade: null, // Tuning is not a skill to schedule.
         detail: heardAnything
           ? `Heard ${notes.current[notes.current.length - 1]}. Tuned up.`
-          : 'Nothing heard — check the microphone before the next one.',
+          : 'Nothing heard. Check the microphone before the next one.',
       };
     }
 
@@ -406,7 +419,7 @@ export function AutoSessionPanel({ user, minutes }: AutoSessionPanelProps) {
       void appendSession(user.uid, {
         kind: 'today',
         subject: 'auto-session',
-        title: `Auto session — ${scriptRef.current.activities.length} activities`,
+        title: `Auto session, ${scriptRef.current.activities.length} activities`,
         accuracy: score.accuracy,
         steps: score.scored,
         hits: score.clean,
@@ -434,8 +447,15 @@ export function AutoSessionPanel({ user, minutes }: AutoSessionPanelProps) {
         <div className="auto__intro">
           <h2 className="auto__headline">Ready when you are.</h2>
           <p className="auto__lead">
-            No settings. It picks what is due, sets the tempo from how your last runs went, and
-            moves you on. Put the guitar in your hands and press play.
+            {plan
+              ? [
+                  `${plan.activities.length} things`,
+                  aboutMinutes(plan),
+                  streak.current > 0 ? `day ${streak.current + (streak.practisedToday ? 0 : 1)}` : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · ')
+              : 'Picking what is due'}
           </p>
         </div>
         {errorCode ? (
@@ -456,6 +476,21 @@ export function AutoSessionPanel({ user, minutes }: AutoSessionPanelProps) {
         >
           {isStarting ? 'Waiting for microphone…' : 'Start the session'}
         </button>
+        {plan ? (
+          <ol className="plan" aria-label="In this session" data-testid="plan">
+            {plan.activities.map((item) => (
+              <li key={item.id} data-kind={item.kind}>
+                <span className="plan__title">{item.title}</span>
+                <span className="plan__note">{planNote(item, states)}</span>
+              </li>
+            ))}
+          </ol>
+        ) : null}
+        {last && last.steps > 0 ? (
+          <p className="plan__last">
+            Last time{lastDay ? `, ${lastDay.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}` : ''}: {last.hits} of {last.steps} clean
+          </p>
+        ) : null}
       </section>
     );
   }

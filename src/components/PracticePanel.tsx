@@ -62,7 +62,7 @@ const PHASES: {
     key: 'coolDown',
     phase: 'cool-down',
     title: 'Cool-down',
-    blurb: 'Finish on something that sounds good — that is what you will remember.',
+    blurb: 'Finish on something that sounds good. That is what you will remember.',
   },
 ];
 
@@ -168,7 +168,7 @@ export function PracticePanel({
     void appendSession(user.uid, {
       kind: 'today',
       subject: 'session',
-      title: `Today's Session — ${total} skills`,
+      title: `Today's Session, ${total} skills`,
       accuracy: outcome.accuracy,
       steps: outcome.items,
       hits: outcome.easy + outcome.good,
@@ -250,7 +250,7 @@ export function PracticePanel({
                   {result ? (
                     <p className="task__result">
                       Marked <strong>{result}</strong>
-                      {dueAt ? ` — back ${formatDue(dueAt, now)}` : ' — saved'}
+                      {dueAt ? `, back ${formatDue(dueAt, now)}` : ', saved'}
                     </p>
                   ) : (
                     (() => {

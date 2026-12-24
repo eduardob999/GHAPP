@@ -104,7 +104,7 @@ const LINES: Record<CompanionMood, readonly string[]> = {
   ],
   'missed-you': [
     'There you are. Shall we?',
-    'Been a few days — start gently.',
+    'Been a few days. Start gently.',
     'Welcome back. Nothing is lost.',
   ],
   sleepy: [
@@ -140,9 +140,9 @@ export const COMPANION_LINES = LINES;
  * the point of the whole design is that coming back is easy.
  */
 export function streakLabel(streak: number, practisedToday: boolean): string {
-  if (streak === 0) return 'No streak yet — today can be day one.';
+  if (streak === 0) return 'No streak yet. Today can be day one.';
   if (streak === 1) return practisedToday ? 'Day one. Come back tomorrow.' : 'One day so far.';
   return practisedToday
     ? `${streak} days in a row.`
-    : `${streak} days — practise today to keep it.`;
+    : `${streak} days. Practise today to keep it.`;
 }

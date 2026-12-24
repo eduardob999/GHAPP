@@ -34,7 +34,7 @@ const GUIDANCE: Record<AudioEngineErrorCode, MicGuidance> = {
   'permission-denied': {
     headline: 'The microphone is blocked.',
     explanation:
-      'Your browser is refusing microphone access for this page. Nothing is recorded or uploaded when you allow it — the audio never leaves the device.',
+      'Your browser is refusing microphone access for this page. Nothing is recorded or uploaded when you allow it. The audio never leaves the device.',
     steps: [
       'Click the padlock or camera icon in the address bar.',
       'Set Microphone to Allow.',
@@ -67,7 +67,7 @@ const GUIDANCE: Record<AudioEngineErrorCode, MicGuidance> = {
   },
   'device-lost': {
     headline: 'The microphone disconnected.',
-    explanation: 'The input device went away mid-session — usually an unplugged cable or a switched audio device.',
+    explanation: 'The input device went away mid-session, usually an unplugged cable or a switched audio device.',
     steps: ['Plug it back in, or pick another input.', 'Press Try again.'],
     canRetry: true,
     offerSelfGrading: true,
@@ -75,7 +75,7 @@ const GUIDANCE: Record<AudioEngineErrorCode, MicGuidance> = {
   'insecure-context': {
     headline: 'This page cannot ask for the microphone.',
     explanation:
-      'Browsers only allow microphone access over https or on localhost. The app itself is fine — this is where it is being served from.',
+      'Browsers only allow microphone access over https or on localhost. The app itself is fine. This is where it is being served from.',
     steps: ['Open the app over https, or from localhost.'],
     canRetry: false,
     offerSelfGrading: true,

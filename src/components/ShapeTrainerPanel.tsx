@@ -290,7 +290,7 @@ export function ShapeTrainerPanel({
         fingers={diagram.fingers}
         mutedStrings={diagram.mutedStrings}
         title={selected.title}
-        subtitle={`${shapeToTab(diagram)} — low E first. The ringed dot is the root.`}
+        subtitle={`${shapeToTab(diagram)}, low E first. The ringed dot is the root.`}
       />
 
       <p className="task__description">{selected.description}</p>
@@ -392,7 +392,7 @@ export function ShapeTrainerPanel({
           <p className="card__hint">
             {selfGrading
               ? 'No microphone, so this one is yours to call.'
-              : 'Nothing heard — grade it yourself, or play it again.'}
+              : 'Nothing heard. Grade it yourself, or play it again.'}
           </p>
 
           <div className="task__grades">

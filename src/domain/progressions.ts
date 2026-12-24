@@ -32,7 +32,7 @@ export type PlayMode =
 export const PLAY_MODE_HINTS: Record<PlayMode, string> = {
   strum: 'Strum and let it ring',
   arpeggio: 'Pick the notes one at a time',
-  fingerstyle: 'Thumb on the bass, fingers on top — no pick',
+  fingerstyle: 'Thumb on the bass, fingers on top, no pick',
   'palm-mute': 'Palm-mute: rest your picking hand on the bridge',
   riff: 'Play the notes in order',
 };
@@ -232,7 +232,7 @@ const CORE_PROGRESSIONS: readonly ChordProgression[] = [
   {
     id: 'prog.axis.d', title: 'I–V–vi–IV in D', genre: 'Pop',
     level: 'intermediate', tempoBpm: 90,
-    description: 'The axis progression moved to D — different shapes, same feeling.',
+    description: 'The axis progression moved to D. Different shapes, same feeling.',
     teaches: 'Transposing a familiar progression to a new key.',
     chords: [step('d', 'D', 'maj', OPEN.D), step('a', 'A', 'maj', OPEN.A),
              step('bm', 'B', 'min', { string: 5, fret: 2 }), step('g', 'G', 'maj', OPEN.G)],
@@ -280,7 +280,7 @@ const CORE_PROGRESSIONS: readonly ChordProgression[] = [
   {
     id: 'prog.minor-rock', title: 'i–bVI–bVII in Em', genre: 'Rock',
     level: 'intermediate', tempoBpm: 84,
-    description: 'Em–C–D. The Aeolian cadence — heroic, and everywhere in film music.',
+    description: 'Em–C–D. The Aeolian cadence, heroic, and everywhere in film music.',
     teaches: 'Building a progression out of the natural minor scale.',
     chords: [step('em', 'E', 'min', OPEN.Em), step('c', 'C', 'maj', OPEN.C),
              step('d', 'D', 'maj', OPEN.D), step('em2', 'E', 'min', OPEN.Em)],
@@ -377,7 +377,7 @@ const CORE_PROGRESSIONS: readonly ChordProgression[] = [
   {
     id: 'prog.jazz.ii-v-i.minor', title: 'Minor ii–V–i in Am', genre: 'Jazz',
     level: 'advanced', tempoBpm: 72,
-    description: 'Bm7b5 is hard — a B diminished shape will do while you learn it.',
+    description: 'Bm7b5 is hard. A B diminished shape will do while you learn it.',
     teaches: 'The minor ii–V–i and the half-diminished sound.',
     chords: [step('bdim','B','dim',{string:5,fret:2}), step('e7','E','7',OPEN.E),
              step('am','A','min',OPEN.Am), step('am2','A','min',OPEN.Am)],
@@ -432,7 +432,7 @@ const CORE_PROGRESSIONS: readonly ChordProgression[] = [
     id: 'prog.pachelbel', title: 'Pachelbel: D–A–Bm–F#m–G–D–G–A', genre: 'Modal & Exotic',
     level: 'advanced', tempoBpm: 78,
     description: 'The canon. Eight chords, and you will recognise it instantly.',
-    teaches: 'A long descending sequence — real chord-change stamina.',
+    teaches: 'A long descending sequence, real chord-change stamina.',
     chords: [step('d','D','maj',OPEN.D), step('a','A','maj',OPEN.A),
              step('bm','B','min',{string:5,fret:2}), step('fsm','F#','min',{string:6,fret:2}),
              step('g','G','maj',OPEN.G), step('d2','D','maj',OPEN.D),
@@ -442,7 +442,7 @@ const CORE_PROGRESSIONS: readonly ChordProgression[] = [
     id: 'prog.chromatic-mediant', title: 'Uncommon: C–E–F–Fm', genre: 'Modal & Exotic',
     level: 'advanced', tempoBpm: 70,
     description: 'A major III where you expect a minor, then a borrowed minor iv.',
-    teaches: 'Chromatic mediants and modal interchange — the cinematic sound.',
+    teaches: 'Chromatic mediants and modal interchange, the cinematic sound.',
     chords: [step('c','C','maj',OPEN.C), step('e','E','maj',OPEN.E),
              step('f','F','maj',OPEN.F), step('fm','F','min',{string:6,fret:1})],
   },
@@ -481,7 +481,7 @@ const CORE_PROGRESSIONS: readonly ChordProgression[] = [
   {
     id: 'riff.blues-lick.e', title: 'Riff: blues lick in E', genre: 'Riffs',
     level: 'intermediate', tempoBpm: 72,
-    description: 'The blue note is the B♭ — lean on it.',
+    description: 'The blue note is the B♭. Lean on it.',
     teaches: 'The blues scale and where its tension lives.',
     chords: [step('r1','E','min',{mode:'riff',string:6,fret:0,beats:4,notes:['E3','G3','A3','A#3']}),
              step('r2','E','min',{mode:'riff',string:6,fret:0,beats:4,notes:['B3','A#3','A3','G3']}),
@@ -511,7 +511,7 @@ const CORE_PROGRESSIONS: readonly ChordProgression[] = [
   {
     id: 'prog.workout.caged-c', title: 'CAGED: C major in five positions', genre: 'Workouts',
     level: 'advanced', tempoBpm: 56,
-    description: 'The same chord, five places on the neck. Slow — this is a map lesson.',
+    description: 'The same chord, five places on the neck. Slow. This is a map lesson.',
     teaches: 'That CAGED shapes are one chord seen from five angles.',
     chords: [step('c1','C','maj',{...OPEN.C}), step('c2','C','maj',{string:5,fret:3,shape:'fretting.caged.a-shape.major.5th'}),
              step('c3','C','maj',{string:6,fret:8}), step('c4','C','maj',{string:4,fret:10,shape:'fretting.caged.d-shape.major.10th'}),
@@ -520,7 +520,7 @@ const CORE_PROGRESSIONS: readonly ChordProgression[] = [
   {
     id: 'prog.jazz.sixths', title: 'Sixth chords: C6–Am7–Dm7–G7', genre: 'Jazz',
     level: 'advanced', tempoBpm: 72,
-    description: 'C6 and Am7 are the same four notes — the bass decides which you hear.',
+    description: 'C6 and Am7 are the same four notes. The bass decides which you hear.',
     teaches: 'Sixth chords, and that a chord is a set of notes plus a bass note.',
     chords: [step('c6','C','6',OPEN.C), step('am7','A','min7',OPEN.Am),
              step('dm7','D','min7',OPEN.Dm), step('g7','G','7',OPEN.G)],
@@ -545,7 +545,7 @@ const CORE_PROGRESSIONS: readonly ChordProgression[] = [
     id: 'prog.modal.dim7-passing', title: 'Passing diminished: C–C#dim7–Dm–G7', genre: 'Modal & Exotic',
     level: 'advanced', tempoBpm: 68,
     description: 'A diminished seventh walking between two chords a tone apart.',
-    teaches: 'The passing diminished — a chromatic step that sounds inevitable.',
+    teaches: 'The passing diminished, a chromatic step that sounds inevitable.',
     chords: [step('c','C','maj',OPEN.C), step('csdim','C#','dim7',{string:5,fret:4}),
              step('dm','D','min',OPEN.Dm), step('g7','G','7',OPEN.G)],
   },
@@ -601,7 +601,7 @@ function seventhCadence(key: string): ChordProgression {
     genre: 'Sevenths',
     level: friendly ? 'intermediate' : 'advanced',
     tempoBpm: friendly ? 72 : 64,
-    description: `${ii}m7 – ${v}7 – ${key}maj7, then hold the tonic. Rootless voicings are fine — the third and seventh are what carry it.`,
+    description: `${ii}m7 – ${v}7 – ${key}maj7, then hold the tonic. Rootless voicings are fine. The third and seventh are what carry it.`,
     teaches: `The ii–V–I in ${key}: where the dominant pulls, and how the same three shapes move round the neck.`,
     chords: [
       step('ii', ii, 'min7', { string: 5, fret: fretOf(ii, A_STRING) }),
@@ -627,7 +627,7 @@ const DOMINANT_CYCLE: ChordProgression = {
   genre: 'Sevenths',
   level: 'advanced',
   tempoBpm: 60,
-  description: 'C7 round the circle of fourths and back to C. Two beats each — keep moving.',
+  description: 'C7 round the circle of fourths and back to C. Two beats each. Keep moving.',
   teaches: 'Every dominant seventh, and that a fourth up is always the next shape along.',
   chords: Array.from({ length: 12 }, (_, i) => {
     const root = transposeRoot('C', (i * 5) % 12);
@@ -684,7 +684,7 @@ const TUNING_PROGRESSIONS: readonly ChordProgression[] = [
   {
     id: 'prog.dropd.folk', title: 'Drop D: D–C–G–D with a droning bass', genre: 'Tunings',
     level: 'intermediate', tempoBpm: 74, tuning: 'drop-d',
-    description: 'Open D rings under everything. G moves to the 5th fret in this tuning — the old 3rd fret is now an A.',
+    description: 'Open D rings under everything. G moves to the 5th fret in this tuning. The old 3rd fret is now an A.',
     teaches: 'That every shape touching the 6th string needs re-learning two frets up.',
     chords: [step('d','D','maj',{string:6,fret:0}),
              step('c','C','maj',{string:5,fret:3,shape:'fretting.open.c'}),
@@ -694,7 +694,7 @@ const TUNING_PROGRESSIONS: readonly ChordProgression[] = [
   {
     id: 'prog.halfstep.rock', title: 'Half step down: E–A–B shapes', genre: 'Tunings',
     level: 'intermediate', tempoBpm: 76, tuning: 'half-step-down',
-    description: 'The shapes you already know. They sound E♭, A♭ and B♭ — the detector agrees with your ears, not with your fingers.',
+    description: 'The shapes you already know. They sound E♭, A♭ and B♭. The detector agrees with your ears, not with your fingers.',
     teaches: 'That a tuning renames every chord without changing a single shape.',
     chords: [shapeStep('e','E','maj','half-step-down',{string:6,fret:0}),
              shapeStep('a','A','maj','half-step-down',{string:5,fret:0}),
@@ -771,7 +771,7 @@ const STRING_SET_RIFFS: readonly ChordProgression[] = [
     id: 'riff.string-set.3-5.skip', title: 'Picking: string skipping, 5 to 3', genre: 'Workouts',
     level: 'advanced', tempoBpm: 60,
     description: 'The 4th string is never played. Jump straight over it, both directions.',
-    teaches: 'Clearing a string entirely — the pick has to travel further and still land.',
+    teaches: 'Clearing a string entirely. The pick has to travel further and still land.',
     practisesSkillIds: ['picking.string-set.3-5.skip'],
     chords: [step('r1','A','min',{mode:'riff',string:5,fret:0,notes:['A2','G3','A2','G3']}),
              step('r2','A','min',{mode:'riff',string:5,fret:2,notes:['B2','A3','B2','A3']}),
@@ -1204,7 +1204,7 @@ export function missedStepsProgression(
   return {
     ...progression,
     id: `${progression.id}.misses`,
-    title: `${progression.title} — the tricky bits`,
+    title: `${progression.title}, the tricky bits`,
     description: `The ${weak.length} step${weak.length === 1 ? '' : 's'} that did not land, slower.`,
     tempoBpm: Math.max(40, Math.round(progression.tempoBpm * tempoScale)),
     chords: weak.map((step) => ({ ...step, durationBeats: step.durationBeats })),

@@ -107,7 +107,7 @@ export function describeAuthError(error: unknown): string {
   if (error instanceof FirebaseError) {
     switch (error.code) {
       case 'auth/network-request-failed':
-        return 'No connection. Sign in once while online — after that the app works offline.';
+        return 'No connection. Sign in once while online. After that the app works offline.';
       case 'auth/unauthorized-domain':
         return 'This domain is not authorised in Firebase Auth. Add it under Authentication -> Settings -> Authorized domains.';
       case 'auth/invalid-api-key':

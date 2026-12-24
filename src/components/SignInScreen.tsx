@@ -55,7 +55,7 @@ export function SignInScreen() {
 
         {!online ? (
           <p className="notice notice--muted">
-            You are offline. The first sign-in needs a connection — after that the app runs without
+            You are offline. The first sign-in needs a connection. After that the app runs without
             one.
           </p>
         ) : null}

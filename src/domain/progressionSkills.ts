@@ -38,7 +38,7 @@ function toSkill(progression: ChordProgression): MicroSkillDefinition {
     difficulty: LEVEL_TO_DIFFICULTY[progression.level],
     title: progression.title,
     description: (
-      `${progression.description ?? ''} Play it through in Chord Hero — ${bars} steps at ` +
+      `${progression.description ?? ''} Play it through in Chord Hero: ${bars} steps at ` +
       `${progression.tempoBpm} bpm` +
       // A card that needs the guitar re-tuned has to say so on the card: the
       // scheduler can offer it at any point in a session, and finding out after

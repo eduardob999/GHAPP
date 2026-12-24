@@ -24,7 +24,7 @@ export function SyncBadge({ online, fromCache, hasPendingWrites }: SyncBadgeProp
     return (
       <span className="badge badge--cache">
         <span className="badge__dot" aria-hidden="true" />
-        {online ? 'From cache' : 'Offline — from cache'}
+        {online ? 'From cache' : 'Offline, from cache'}
       </span>
     );
   }

@@ -205,13 +205,13 @@ export function describeEarResult(target: TargetChord, result: EarResult): strin
 
   switch (result.verdict) {
     case 'unheard':
-      return 'Did not hear that one — play it again with the guitar closer to the microphone.';
+      return 'Did not hear that one. Play it again with the guitar closer to the microphone.';
     case 'clean':
       return result.cleanFraction >= 0.55
         ? `Clean ${name}, held well.`
         : `That was ${name}. Hold it a little longer next time.`;
     case 'close':
-      return `Nearly — ${name} with something not quite ringing. Check every string sounds.`;
+      return `Nearly, ${name} with something not quite ringing. Check every string sounds.`;
     case 'wrong':
       return result.mostHeard
         ? `That sounded like ${result.mostHeard.root}, not ${name}.`

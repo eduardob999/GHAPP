@@ -173,7 +173,7 @@ function lessonFor(
     id: `act.lesson.${shape.id}`,
     kind: 'shape',
     title: shape.title,
-    coaching: `New chord — you need it for ${progression.title}. ${shape.description}`,
+    coaching: `New chord, needed for ${progression.title}. ${shape.description}`,
     seconds: Math.min(shape.suggestedDurationSeconds ?? 30, 45),
     skillId: shape.id,
     shapeSkillId: shape.id,
@@ -377,6 +377,18 @@ export function buildAutoSession(input: AutoSessionInput): AutoSessionScript {
   return { activities, totalSeconds: used, rationale };
 }
 
+/** "about 7 min", for a session that has not started. */
+export function aboutMinutes(script: AutoSessionScript): string {
+  return `about ${Math.max(1, Math.round(script.totalSeconds / 60))} min`;
+}
+
+/** What the line under a title says before the session: the kind of thing it is, and its tempo when it has one. */
+export function planNote(activity: Activity, states: readonly SkillPracticeState[]): string {
+  const kind = { tune: 'Tuning', shape: 'Chord shape', progression: 'Chord changes', riff: 'Notes', sniper: 'Picking' }[activity.kind];
+  const met = !activity.skillId || states.some((state) => state.skillId === activity.skillId);
+  return [met ? null : 'New', kind, activity.tempoBpm ? `${activity.tempoBpm} bpm` : null].filter(Boolean).join(' · ');
+}
+
 /** Where the session is up to, for the progress rail. */
 export interface AutoSessionProgress {
   index: number;
@@ -465,8 +477,8 @@ export function scoreSession(outcomes: readonly ActivityOutcome[]): SessionScore
 
 /** How the session went, in the app's voice, for the summary screen. */
 export function describeSession(score: SessionScore): string {
-  if (score.scored === 0) return 'Nothing was heard this time — check the microphone and go again.';
+  if (score.scored === 0) return 'Nothing was heard this time. Check the microphone and go again.';
   if (score.accuracy >= 0.85) return 'That was a good session. Most of it landed cleanly.';
   if (score.accuracy >= 0.5) return 'Solid work. A few of those need another visit, and they will get one.';
-  return 'A rough one — which is what practice is for. The shaky ones come back sooner.';
+  return 'A rough one, which is what practice is for. The shaky ones come back sooner.';
 }

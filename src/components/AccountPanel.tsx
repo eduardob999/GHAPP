@@ -99,7 +99,7 @@ export function AccountPanel({ user }: { user: User }) {
         </>
       ) : (
         <p className="card__body">
-          No profile document yet. It is created on your first sign-in — if this persists, check
+          No profile document yet. It is created on your first sign-in. If this persists, check
           your Firestore security rules.
         </p>
       )}

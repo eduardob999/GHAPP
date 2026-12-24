@@ -129,7 +129,7 @@ export const TUNINGS: Record<TuningId, Tuning> = {
     id: 'standard',
     name: 'Standard',
     strings: ['E2', 'A2', 'D3', 'G3', 'B3', 'E4'],
-    instructions: 'Standard tuning — nothing to change.',
+    instructions: 'Standard tuning, nothing to change.',
     semitoneShift: 0,
     changedStrings: [],
   },
@@ -138,7 +138,7 @@ export const TUNINGS: Record<TuningId, Tuning> = {
     name: 'Drop D',
     strings: ['D2', 'A2', 'D3', 'G3', 'B3', 'E4'],
     instructions:
-      'Drop the 6th string a whole tone, from E down to D — it should sound an octave below your open 4th string.',
+      'Drop the 6th string a whole tone, from E down to D. It should sound an octave below your open 4th string.',
     semitoneShift: 0,
     changedStrings: [6],
   },

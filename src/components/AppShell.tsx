@@ -182,7 +182,7 @@ export function AppShell({ user }: AppShellProps) {
           </span>
         )}
         {online ? null : (
-          <span className="topbar__offline" title="Offline — everything still works">
+          <span className="topbar__offline" title="Offline, everything still works">
             offline
           </span>
         )}

@@ -57,7 +57,7 @@ export function SongsPanel({ user, onPlay, onLearnShape }: SongsPanelProps) {
       </div>
 
       <p className="card__body">
-        Real songs, chords only. Each one is scored by ear like everything else — and the locked
+        Real songs, chords only. Each one is scored by ear like everything else, and the locked
         ones tell you exactly which chord is in the way.
       </p>
 

@@ -145,7 +145,7 @@ export function StringSniperPanel({
       </div>
 
       <p className="card__body">
-        Pick the notes in order. It listens for each one and moves on when it hears it — no
+        Pick the notes in order. It listens for each one and moves on when it hears it, no
         clock, so take as long as you like over the awkward jumps.
       </p>
 
@@ -183,7 +183,7 @@ export function StringSniperPanel({
           </ol>
 
           <p className="card__hint">
-            Written <strong>string:fret</strong> — 6 is the thickest string, 0 means open.
+            Written <strong>string:fret</strong>. 6 is the thickest string, 0 means open.
           </p>
 
           <button

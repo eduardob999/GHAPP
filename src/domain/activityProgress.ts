@@ -97,8 +97,8 @@ export function decisionProgress(evidence: EvidenceState): number {
 /** What to say while an activity is being decided. */
 export function describeEvidence(evidence: EvidenceState): string {
   if (evidence.total === 0) return 'Play it when you are ready.';
-  if (evidence.heard === 0) return 'Listening — nothing heard yet.';
-  if (evidence.clean > 0) return 'That is it — hold it.';
+  if (evidence.heard === 0) return 'Listening. Nothing heard yet.';
+  if (evidence.clean > 0) return 'That is it. Hold it.';
   if (evidence.close > 0) return 'Close. Check every string is ringing.';
-  return 'Heard something else — check the shape.';
+  return 'Heard something else. Check the shape.';
 }

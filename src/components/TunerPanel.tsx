@@ -38,7 +38,7 @@ export function TunerPanel() {
       </div>
 
       <p className="card__body">
-        Play a single note — one string at a time works best. Nothing is recorded or uploaded; the
+        Play a single note, one string at a time works best. Nothing is recorded or uploaded; the
         audio never leaves your device.
       </p>
 
@@ -94,8 +94,8 @@ export function TunerPanel() {
                 ? inTune
                   ? 'In tune'
                   : cents < 0
-                    ? 'Flat — tune up'
-                    : 'Sharp — tune down'
+                    ? 'Flat, tune up'
+                    : 'Sharp, tune down'
                 : `Within ${IN_TUNE_CENTS} cents counts as in tune.`}
             </p>
           </div>

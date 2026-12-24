@@ -589,7 +589,7 @@ export function ChordHeroPanel({
       {phase === 'idle' ? (
         <>
           <p className="card__body">
-            Tap one and play. It listens and scores every chord by ear — nothing is recorded or
+            Tap one and play. It listens and scores every chord by ear. Nothing is recorded or
             uploaded.
           </p>
 
@@ -698,7 +698,7 @@ export function ChordHeroPanel({
               <p className="notice notice--warn" data-testid="locked-notice">
                 <strong>{describeMissing(lock.missing)}</strong>{' '}
                 {lock.missing.length === 1 ? 'is' : 'are'} new. The trainer will show you the
-                shape first — nothing here is scored before you have met it.
+                shape first. Nothing here is scored before you have met it.
                 {lock.nextShape && onLearnShape ? (
                   <button
                     type="button"
@@ -720,7 +720,7 @@ export function ChordHeroPanel({
           ) : null}
 
           <div className="field">
-            <span className="field__label">Tempo — {tempoBpm} bpm</span>
+            <span className="field__label">Tempo, {tempoBpm} bpm</span>
             <div className="segmented segmented--wrap">
               {[0.5, 0.75, 1, 1.25].map((factor) => (
                 <button
@@ -864,20 +864,20 @@ export function ChordHeroPanel({
         <>
           <div className="countdown">
             <span className="countdown__value">{COUNT_IN_BEATS - countInBeat}</span>
-            <span className="countdown__unit">get ready — {progression.title}</span>
+            <span className="countdown__unit">get ready for {progression.title}</span>
           </div>
 
           {/*
             The whole sequence, before the first bar rather than after it. A
             count-in that shows only a number tells you when to start and not
-            what to play — you meet the opening chord at the moment you are
+            what to play. You meet the opening chord at the moment you are
             already late for it.
           */}
           <p className="auto__eyebrow playhead__label">Coming up</p>
 
           {progression.chords.some((step) => step.mode === 'riff') ? (
             <p className="card__hint" data-testid="riff-legend">
-              Notes are written <strong>string:fret</strong> — 6 is the thickest string, 0 is open.
+              Notes are written <strong>string:fret</strong>. 6 is the thickest string, 0 is open.
             </p>
           ) : null}
 
@@ -976,7 +976,7 @@ export function ChordHeroPanel({
           {selfGrading ? (
             <div className="selfgrade" data-testid="selfgrade">
               <p className="card__hint">
-                No microphone — you are the judge. Rule on each step as it passes; anything you
+                No microphone, so you are the judge. Rule on each step as it passes; anything you
                 leave alone counts as unclear rather than as a miss.
               </p>
               <div className="task__grades">
@@ -1025,7 +1025,7 @@ export function ChordHeroPanel({
               : currentChord
                 ? `Hearing ${shortChordLabel(currentChord.root, currentChord.quality)}`
                 : (currentResult?.noiseLevel ?? 0) > 0.55
-                  ? 'Too noisy — play more cleanly'
+                  ? 'Too noisy. Play more cleanly'
                   : 'Listening…'}
           </div>
           )}
@@ -1072,7 +1072,7 @@ export function ChordHeroPanel({
               Filed as <strong>{savedNote}</strong>
               {(() => {
                 const interval = stateById.get(progressionSkillId(progression.id))?.intervalDays;
-                return interval !== undefined ? ` — back in ${describeInterval(interval)}.` : '.';
+                return interval !== undefined ? `, back in ${describeInterval(interval)}.` : '.';
               })()}
             </p>
           ) : null}

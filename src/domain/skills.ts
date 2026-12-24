@@ -470,7 +470,7 @@ export const SKILL_CATALOG: readonly MicroSkillDefinition[] = [
     family: 'open_chord',
     difficulty: 'beginner',
     title: 'Open E minor',
-    description: 'Open Em across all six strings. The easiest full-width chord — use it to check your strumming arc.',
+    description: 'Open Em across all six strings. The easiest full-width chord. Use it to check your strumming arc.',
     suggestedDurationSeconds: 20,
     active: true,
     metadata: {
@@ -678,7 +678,7 @@ export const SKILL_CATALOG: readonly MicroSkillDefinition[] = [
     family: 'power_chord',
     difficulty: 'beginner',
     title: 'Power chord, 5th string root, 5th fret (D5)',
-    description: 'D5 on strings 5 and 4. The 6th string must stay silent — that is the whole exercise.',
+    description: 'D5 on strings 5 and 4. The 6th string must stay silent. That is the whole exercise.',
     suggestedDurationSeconds: 20,
     active: true,
     metadata: {
@@ -748,7 +748,7 @@ export const SKILL_CATALOG: readonly MicroSkillDefinition[] = [
     family: 'open_chord',
     difficulty: 'beginner',
     title: 'Open A major',
-    description: 'Three fingers side by side in the 2nd fret. Crowded — angle them so the 1st string still rings.',
+    description: 'Three fingers side by side in the 2nd fret. Crowded. Angle them so the 1st string still rings.',
     suggestedDurationSeconds: 20,
     active: true,
     metadata: {
@@ -771,7 +771,7 @@ export const SKILL_CATALOG: readonly MicroSkillDefinition[] = [
     family: 'open_chord',
     difficulty: 'beginner',
     title: 'Open D minor',
-    description: 'The saddest of the easy chords. Top three strings only — keep the bass strings quiet.',
+    description: 'The saddest of the easy chords. Top three strings only. Keep the bass strings quiet.',
     suggestedDurationSeconds: 20,
     active: true,
     metadata: {
@@ -935,7 +935,7 @@ export const SKILL_CATALOG: readonly MicroSkillDefinition[] = [
     family: 'open_chord',
     difficulty: 'intermediate',
     title: 'B7',
-    description: 'Four fingers, and worth it — the turnaround chord in every blues in E.',
+    description: 'Four fingers, and worth it, the turnaround chord in every blues in E.',
     suggestedDurationSeconds: 30,
     active: true,
     metadata: {
@@ -1069,7 +1069,7 @@ export const SKILL_CATALOG: readonly MicroSkillDefinition[] = [
     family: 'open_chord',
     difficulty: 'beginner',
     title: 'Fmaj7',
-    description: 'The four-string F. No barre — learn this one while the full F is still coming.',
+    description: 'The four-string F. No barre. Learn this one while the full F is still coming.',
     suggestedDurationSeconds: 20,
     active: true,
     metadata: {
@@ -1211,7 +1211,7 @@ export const SKILL_CATALOG: readonly MicroSkillDefinition[] = [
     family: 'fingerstyle_pattern',
     difficulty: 'beginner',
     title: 'Fingerstyle: thumb independence',
-    description: 'Thumb alone, alternating strings 6 and 4 over an open Em. Steady and even — no other fingers.',
+    description: 'Thumb alone, alternating strings 6 and 4 over an open Em. Steady and even, no other fingers.',
     suggestedDurationSeconds: 30,
     active: true,
     metadata: { technique: 'fingerstyle', targetStrings: [6, 4], patternName: 'thumb-only' },
