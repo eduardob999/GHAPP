@@ -12,6 +12,7 @@ import {
   type ScreenId,
 } from '../domain/navigation';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
+import { useScreenMove } from '../hooks/screenMove';
 import { AccountPanel } from './AccountPanel';
 import { AppMark } from './AppMark';
 import { AutoSessionPanel } from './AutoSessionPanel';
@@ -74,6 +75,7 @@ export function AppShell({ user }: AppShellProps) {
   }, []);
 
   const node = nodeFromHash(hashFor(nodeId));
+  useScreenMove(node.id);
   // Drop the root, the parent (the back link already names it) and the node
   // itself (the "here" crumb does). What is left is the middle of a deep tree —
   // empty today, and correct when the tree grows.
