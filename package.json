@@ -17,7 +17,7 @@
     "ship": "node scripts/ship.mjs"
   },
   "dependencies": {
-    "firebase": "^12.17.1",
+    "firebase": "12.19.0",
     "pitchy": "^4.1.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"

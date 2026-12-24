@@ -124,3 +124,6 @@ label:has(.select) + .task__tags, .select + * { margin-top: 12px; }
 .plan li::before { content: counter(plan); color: var(--text-muted); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; grid-row: span 2; }
 .plan__title { font-weight: 600; } .plan__note { color: var(--text-muted); font-size: 0.875rem; }
 .plan__last { margin: 0; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.875rem; }
+
+/* The way back to Nexo, when he came from there. */
+.eco-back { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--bg-elevated); color: var(--text); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
