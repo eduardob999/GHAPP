@@ -205,8 +205,8 @@ export function PracticePanel({
       ) : (
         <>
           <p className="card__body">
-            Play each one. The microphone scores it and schedules the next visit — nothing here
-            asks you to mark your own work.
+            Play each one. The microphone scores it and schedules the next visit. You never mark
+            your own work.
           </p>
 
           {PHASES.map(({ key, phase, title, blurb }) => {
@@ -320,7 +320,7 @@ export function PracticePanel({
           {remaining === 0 ? (
             <>
               <p className="notice notice--ok" data-testid="session-complete">
-                Session complete — {total} skills, filed to your practice log. Everything you
+                Session complete. {total} skills, filed to your practice log. Everything you
                 graded is scheduled to come back on its own.
               </p>
               <button type="button" className="button button--primary" onClick={replan}>
