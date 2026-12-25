@@ -127,3 +127,7 @@ label:has(.select) + .task__tags, .select + * { margin-top: 12px; }
 
 /* The way back to Nexo, when he came from there. */
 .eco-back { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--bg-elevated); color: var(--text); font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+
+/* The finger's area is larger than the drawing: these were about 30 px and a thumb needs about 44. */
+:where(.topbar__home) { position: relative; }
+.topbar__home::after { content: ""; position: absolute; inset: -8px; }
