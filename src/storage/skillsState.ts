@@ -77,6 +77,9 @@ function toSkillPracticeState(
   return state;
 }
 
+/** The account whose list is really read: something was stored on the phone, or the server itself said there is nothing. */
+let knownFor: string | null = null;
+
 /**
  * Live subscription to every skill state for a user.
  *
@@ -103,6 +106,7 @@ export function subscribeUserSkillStates(
 
   void getDocsFromCache(skillsQuery)
     .then((snapshot) => {
+      if (!snapshot.empty) knownFor = uid;
       if (livePublished) return;
       onChange(
         snapshot.docs
@@ -119,6 +123,7 @@ export function subscribeUserSkillStates(
     { includeMetadataChanges: true },
     (snapshot) => {
       livePublished = true;
+      if (!snapshot.empty || !snapshot.metadata.fromCache) knownFor = uid;
       const states = snapshot.docs
         .map(toSkillPracticeState)
         .filter((state): state is SkillPracticeState => state !== null);
@@ -139,7 +144,8 @@ export interface RecordPracticeInput {
    * The state this grade is being applied to. Callers that already hold it —
    * anything driven by `subscribeUserSkillStates` — should pass it, which skips
    * a read entirely and means the local write lands immediately even offline.
-   * Pass `null` to assert the skill is new; omit to have it looked up.
+   * Pass `null` when the list has no such skill; omit to have it looked up.
+   * A null is only believed once the list has really been read.
    */
   current?: SkillPracticeState | null;
   /** Injectable for tests; defaults to now. */
@@ -149,14 +155,16 @@ export interface RecordPracticeInput {
 async function readCurrentState(
   uid: string,
   skillId: string,
-): Promise<SkillPracticeState | null> {
+): Promise<SkillPracticeState | null | 'unknown'> {
   try {
-    return toSkillPracticeState(await getDoc(skillDoc(uid, skillId)));
+    const snapshot = await getDoc(skillDoc(uid, skillId));
+    const state = toSkillPracticeState(snapshot);
+    // From the phone alone, a skill with no due date is only a rep counted below while the server was out of reach.
+    return snapshot.metadata.fromCache && !state?.dueAt ? 'unknown' : state;
   } catch (error) {
-    // Offline with a cold cache. Treating the skill as new schedules it sooner
-    // than ideal, which is a far better failure than blocking the write.
-    console.warn('[firestore] Could not read existing skill state; treating as new.', error);
-    return null;
+    // Offline with a cold cache. It may well have a schedule on the server, and a first one written now would replace it.
+    console.warn('[firestore] Could not read existing skill state; its schedule is left alone.', error);
+    return 'unknown';
   }
 }
 
@@ -177,7 +185,19 @@ export async function upsertSkillPracticeState(
   const now = input.now ?? new Date();
 
   const current =
-    input.current !== undefined ? input.current : await readCurrentState(uid, skillId);
+    input.current || (input.current === null && knownFor === uid)
+      ? input.current
+      : await readCurrentState(uid, skillId);
+
+  // Only the rep is counted. Without a due date the skill stays as new here, or keeps the schedule the server has.
+  if (current === 'unknown') {
+    await setDoc(
+      skillDoc(uid, skillId),
+      { skillId, totalReps: increment(1), updatedAt: serverTimestamp() },
+      { merge: true },
+    );
+    return;
+  }
 
   const update: SchedulerUpdate = scheduleNext(
     {
